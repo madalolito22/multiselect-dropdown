@@ -105,6 +105,9 @@ class _Dropdown<T> extends StatelessWidget {
                   separatorBuilder: (_, __) =>
                       itemSeparator ?? const SizedBox.shrink(),
                   shrinkWrap: true,
+                  // Without a padding a ListView pads itself with the screen's safe area (status and navigation
+                  // bars), which shows as an empty band above and below the options. Upstream does the same.
+                  padding: EdgeInsets.zero,
                   itemCount: items.length,
                   itemBuilder: (_, int index) => _buildOption(index, theme),
                 ),
